@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Chat-Private</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="theme-toggle-btn"><i class="fas fa-moon"></i></button>
+  </div>
+  
+  <div class="chat-container">
+    <div class="chat-header">
+      <h1>Forum Chat-Private</h1>
+      <div class="online-users">
+        <span id="user-count">0</span> pengguna online
+      </div>
+    </div>
+    
+    <div class="chat-messages" id="message-container"></div>
+    
+    <div class="chat-input">
+      <div class="input-container">
+        <button id="emoji-btn"><i class="far fa-smile"></i></button>
+        <input type="text" id="message-input" placeholder="Ketik pesan...">
+        <button id="attach-btn"><i class="fas fa-paperclip"></i></button>
+        <input type="file" id="file-input" accept="image/*" style="display: none;">
+      </div>
+      <button id="send-button"><i class="fas fa-paper-plane"></i></button>
+    </div>
+    
+    <div class="typing-indicator" id="typing-indicator">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span id="typing-text">Seseorang sedang mengetik...</span>
+    </div>
+  </div>
+  
+  <div class="login-container" id="login-container">
+    <div class="login-box">
+      <div class="logo">
+        <i class="fas fa-comments"></i>
+      </div>
+      <h2>Masuk ke Chat</h2>
+      <div class="input-group">
+        <input type="text" id="username-input" placeholder="Nama pengguna" autocomplete="off">
+      </div>
+      <button id="login-button">Gabung <i class="fas fa-sign-in-alt"></i></button>
+    </div>
+  </div>
+  
+  <div class="emoji-picker" id="emoji-picker">
+    <div class="emoji-header">
+      <h3>Pilih Emoji</h3>
+      <button id="close-emoji"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="emoji-list"></div>
+  </div>
+
+  <div class="image-modal" id="image-modal">
+    <img src="" alt="Image Preview">
+  </div>
+
+  <!-- Socket.IO otomatis dari server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
